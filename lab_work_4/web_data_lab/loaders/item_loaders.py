@@ -1,6 +1,6 @@
 
 from itemloaders import ItemLoader
-from itemloaders.processors import MapCompose, TakeFirst, Join
+from itemloaders.processors import Join, MapCompose, TakeFirst
 
 from web_data_lab.items import NewsItem, ProductItem
 
@@ -42,8 +42,10 @@ class ProductItemLoader(ItemLoader):
 
     title_in = MapCompose(strip_text)
     url_in = MapCompose(strip_text)
+    product_id_in = MapCompose(strip_text)
     source_in = MapCompose(strip_text)
     category_in = MapCompose(strip_text)
+    category_out = Join(", ")
 
     price_in = MapCompose(strip_text)
     currency_in = MapCompose(strip_text)

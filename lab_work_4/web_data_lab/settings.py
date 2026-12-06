@@ -11,7 +11,8 @@ ROBOTSTXT_OBEY = True
 CONCURRENT_REQUESTS = 8
 CONCURRENT_REQUESTS_PER_DOMAIN = 2
 DOWNLOAD_DELAY = 1.0
-RANDOMIZE_DOWNLOAD_DELAY = True
+# Scrapy 2.19+: DOWNLOAD_DELAY_JITTER заменяет устаревший RANDOMIZE_DOWNLOAD_DELAY
+DOWNLOAD_DELAY_JITTER = 0.5
 
 # Повторные запросы при временных HTTP-ошибках
 RETRY_ENABLED = True
@@ -19,7 +20,7 @@ RETRY_TIMES = 3
 RETRY_HTTP_CODES = [429, 500, 502, 503, 504]
 
 # Тайм-аут загрузки
-DOWNLOAD_TIMEOUT = 30
+DOWNLOAD_TIMEOUT = 60
 
 # Настройки Playwright для SPA
 DOWNLOAD_HANDLERS = {
@@ -37,15 +38,22 @@ PLAYWRIGHT_LAUNCH_OPTIONS = {
     "timeout": 30_000,
 }
 
-PLAYWRIGHT_DEFAULT_NAVIGATION_TIMEOUT = 30_000
-PLAYWRIGHT_MAX_CONTEXTS = 4
+PLAYWRIGHT_DEFAULT_NAVIGATION_TIMEOUT = 45_000
+PLAYWRIGHT_MAX_CONTEXTS = 2
+PLAYWRIGHT_MAX_PAGES_PER_CONTEXT = 2
 
-# Кодировка
+# Заголовками управляет сам браузер: scrapy-playwright 0.0.48 вызывает
+# устаревший Headers.to_unicode_dict() из Scrapy 2.20 и пишет предупреждение.
+PLAYWRIGHT_PROCESS_REQUEST_HEADERS = None
+
+# Кодировка и режим перезаписи фидов (Scrapy 2.20: mode вместо overwrite)
 FEED_EXPORT_ENCODING = "utf-8"
+FEED_MODE = "overwrite"
 
 # Логирование
 LOG_LEVEL = "INFO"
 LOG_FILE = "logs/scrapy.log"
+LOG_FILE_APPEND = False
 
 # Pipelines
 ITEM_PIPELINES = {
@@ -68,4 +76,3 @@ SPIDER_MIDDLEWARES = {
 DOWNLOADER_MIDDLEWARES = {
     "web_data_lab.middlewares.WebDataLabDownloaderMiddleware": 543,
 }
-

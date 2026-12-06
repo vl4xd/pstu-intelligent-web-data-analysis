@@ -1,79 +1,52 @@
 
-from scrapy import signals
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class WebDataLabSpiderMiddleware:
+    """Spider middleware: логирование исключений обработки ответов.
+
+    Сигнатуры соответствуют Scrapy 2.20 (без устаревшего аргумента spider).
     """
-    Spider middleware для логирования обработки ответов.
-    """
 
-    @classmethod
-    def from_crawler(cls, crawler):
-        middleware = cls()
-        crawler.signals.connect(
-            middleware.spider_opened,
-            signal=signals.spider_opened,
-        )
-        return middleware
-
-    def spider_opened(self, spider):
-        spider.logger.info(
-            f"Spider started: {spider.name}"
-        )
-
-    def process_spider_input(self, response, spider):
+    def process_spider_input(self, response):
         return None
 
-    def process_spider_output(
-        self, response, result, spider
-    ):
-        yield from result
+    async def process_spider_output(self, response, result):
+        async for item_or_request in result:
+            yield item_or_request
 
-    async def process_spider_output_async(
-        self, response, result, spider
-    ):
-        async for item in result:
-            yield item
+    def process_spider_exception(self, response, exception):
+        url = getattr(response, "url", "<no response>")
+        logger.error("Spider exception on %s: %s", url, exception)
 
-    def process_spider_exception(
-        self, response, exception, spider
-    ):
-        spider.logger.error(
-            f"Spider exception on {response.url}: {exception}"
-        )
         return None
-
-    def process_start_requests(self, start_requests, spider):
-        yield from start_requests
-
-    def process_spider_closed(self, spider):
-        spider.logger.info(
-            f"Spider closed: {spider.name}"
-        )
 
 
 class WebDataLabDownloaderMiddleware:
-    """
-    Downloader middleware для логирования HTTP-ответов.
-    """
+    """Downloader middleware: логирование проблемных HTTP-статусов."""
+
+    def __init__(self, stats=None):
+        self.stats = stats
 
     @classmethod
     def from_crawler(cls, crawler):
-        return cls()
+        return cls(crawler.stats)
 
-    def process_request(self, request, spider):
+    def process_request(self, request):
         return None
 
-    def process_response(self, request, response, spider):
+    def process_response(self, request, response):
         if response.status in (429, 503):
-            spider.logger.warning(
-                f"HTTP {response.status}: {response.url}"
-            )
+            logger.warning("HTTP %s: %s", response.status, response.url)
+
+            if self.stats is not None:
+                self.stats.inc_value(f"http_status/{response.status}")
 
         return response
 
-    def process_exception(self, request, exception, spider):
-        spider.logger.error(
-            f"Request exception: {request.url}: {exception}"
-        )
+    def process_exception(self, request, exception):
+        logger.error("Request exception: %s: %s", request.url, exception)
+
         return None

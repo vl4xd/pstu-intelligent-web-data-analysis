@@ -23,15 +23,19 @@ def test_news_item_loader():
 def test_product_item_loader():
     loader = ProductItemLoader(item=ProductItem())
     loader.add_value("title", "  Test Product  ")
-    loader.add_value("url", "https://example.com/product")
-    loader.add_value("price", "$19.99")
-    loader.add_value("currency", "USD")
+    loader.add_value("url", "https://example.com/product/1")
+    loader.add_value("product_id", 1)
+    loader.add_value("price", 19.99)
+    loader.add_value("currency", "EUR")
+    loader.add_value("description", "  Product description  ")
     loader.add_value("image", "https://example.com/image.jpg")
 
     item = loader.load_item()
-    
+
     assert item["title"] == "Test Product"
-    assert item["url"] == "https://example.com/product"
-    assert item["price"] == "$19.99"
-    assert item["currency"] == "USD"
+    assert item["url"] == "https://example.com/product/1"
+    assert item["product_id"] == 1
+    assert item["price"] == 19.99
+    assert item["currency"] == "EUR"
+    assert item["description"] == "Product description"
     assert item["image"] == "https://example.com/image.jpg"

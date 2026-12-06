@@ -25,6 +25,9 @@ class NewsItem(scrapy.Item):
     # Служебная информация
     collected_at = scrapy.Field()
 
+    # Поисковое поле в нижнем регистре (заполняется CleaningPipeline)
+    search_text = scrapy.Field()
+
 
 class ProductItem(scrapy.Item):
     """
@@ -38,6 +41,9 @@ class ProductItem(scrapy.Item):
     title = scrapy.Field()
     url = scrapy.Field()
 
+    # Идентификатор товара на сайте (артикул), нужен для дедупликации
+    product_id = scrapy.Field()
+
     # Информация о магазине
     source = scrapy.Field()
     category = scrapy.Field()
@@ -49,6 +55,9 @@ class ProductItem(scrapy.Item):
     availability = scrapy.Field()
     description = scrapy.Field()
     image = scrapy.Field()
-    
+
     # Служебная информация
     collected_at = scrapy.Field()
+
+    # Поисковое поле в нижнем регистре (заполняется CleaningPipeline)
+    search_text = scrapy.Field()
