@@ -467,7 +467,6 @@ lab_work_3/
 │   ├── wikidata_entity.py
 │   └── dictionary_entry.py
 ├── tests/                  # офлайн-тесты pytest
-├── docs/                   # материалы задания (презентация)
 ├── lib/                    # ресурсы предыдущей версии, не используются
 ├── output/                 # результаты прогона
 ├── requirements.txt        # прямые зависимости
