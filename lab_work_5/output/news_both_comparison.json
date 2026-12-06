@@ -1,4 +1,18 @@
 {
-  "lda": 0.301744544767691,
-  "nmf": 0.460912854731412
+  "methods": [
+    {
+      "method": "lda",
+      "n_topics": 10,
+      "coherence_c_v": 0.37892,
+      "seconds": 1.93,
+      "k_search": []
+    },
+    {
+      "method": "nmf",
+      "n_topics": 10,
+      "coherence_c_v": 0.486531,
+      "seconds": 0.19,
+      "k_search": []
+    }
+  ]
 }

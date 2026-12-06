@@ -1,452 +1,565 @@
 {
+  "method": "nmf",
+  "n_topics": 10,
+  "coherence_c_v": 0.486531,
   "topics": [
     {
       "topic_id": 1,
+      "label": "агент, создание, готовый",
       "words": [
         {
-          "word": "компания",
-          "weight": 0.566
+          "rank": 1,
+          "word": "агент",
+          "weight": 2.151534
         },
         {
-          "word": "язык",
-          "weight": 0.5126
+          "rank": 2,
+          "word": "создание",
+          "weight": 0.424218
         },
         {
-          "word": "система",
-          "weight": 0.435
+          "rank": 3,
+          "word": "готовый",
+          "weight": 0.378939
         },
         {
-          "word": "первый",
-          "weight": 0.3928
+          "rank": 4,
+          "word": "сессия",
+          "weight": 0.342112
         },
         {
-          "word": "несколько",
-          "weight": 0.3791
+          "rank": 5,
+          "word": "разработка",
+          "weight": 0.298697
         },
         {
-          "word": "данные",
-          "weight": 0.3489
+          "rank": 6,
+          "word": "команда",
+          "weight": 0.284087
         },
         {
-          "word": "время",
-          "weight": 0.3161
+          "rank": 7,
+          "word": "контекст",
+          "weight": 0.280174
         },
         {
-          "word": "создавать",
-          "weight": 0.3015
+          "rank": 8,
+          "word": "остальной",
+          "weight": 0.219014
         },
         {
-          "word": "слово",
-          "weight": 0.2842
+          "rank": 9,
+          "word": "компьютер",
+          "weight": 0.215088
         },
         {
-          "word": "бизнес",
-          "weight": 0.2725
+          "rank": 10,
+          "word": "написание",
+          "weight": 0.209527
         }
       ]
     },
     {
       "topic_id": 2,
+      "label": "компания, российский, центр",
       "words": [
         {
-          "word": "windows",
-          "weight": 0.9126
+          "rank": 1,
+          "word": "компания",
+          "weight": 0.713029
         },
         {
-          "word": "microsoft",
-          "weight": 0.4122
+          "rank": 2,
+          "word": "российский",
+          "weight": 0.391096
         },
         {
-          "word": "linux",
-          "weight": 0.3923
+          "rank": 3,
+          "word": "центр",
+          "weight": 0.362786
         },
         {
-          "word": "релиз",
-          "weight": 0.377
+          "rank": 4,
+          "word": "дата",
+          "weight": 0.331984
         },
         {
-          "word": "выпуск",
-          "weight": 0.2289
+          "rank": 5,
+          "word": "сервис",
+          "weight": 0.218873
         },
         {
-          "word": "версия",
-          "weight": 0.2176
+          "rank": 6,
+          "word": "мощность",
+          "weight": 0.21703
         },
         {
-          "word": "ноябрь",
-          "weight": 0.214
+          "rank": 7,
+          "word": "реестр",
+          "weight": 0.196469
         },
         {
-          "word": "macos",
-          "weight": 0.1871
+          "rank": 8,
+          "word": "крупный",
+          "weight": 0.195608
         },
         {
-          "word": "половина",
-          "weight": 0.1521
+          "rank": 9,
+          "word": "связь",
+          "weight": 0.192268
         },
         {
-          "word": "второй",
-          "weight": 0.1493
+          "rank": 10,
+          "word": "начало",
+          "weight": 0.186352
         }
       ]
     },
     {
       "topic_id": 3,
+      "label": "модель, ответ, нейросеть",
       "words": [
         {
-          "word": "агент",
-          "weight": 0.9726
+          "rank": 1,
+          "word": "модель",
+          "weight": 0.809412
         },
         {
-          "word": "команда",
-          "weight": 0.3649
+          "rank": 2,
+          "word": "ответ",
+          "weight": 0.290456
         },
         {
-          "word": "код",
-          "weight": 0.3202
+          "rank": 3,
+          "word": "нейросеть",
+          "weight": 0.219618
         },
         {
-          "word": "контекст",
-          "weight": 0.1717
+          "rank": 4,
+          "word": "языковой",
+          "weight": 0.217813
         },
         {
-          "word": "разработка",
-          "weight": 0.1422
+          "rank": 5,
+          "word": "реальный",
+          "weight": 0.195898
         },
         {
-          "word": "claude",
-          "weight": 0.1363
+          "rank": 6,
+          "word": "открытый",
+          "weight": 0.182728
         },
         {
-          "word": "писать",
-          "weight": 0.1285
+          "rank": 7,
+          "word": "локальный",
+          "weight": 0.174367
         },
         {
-          "word": "собирать",
-          "weight": 0.1271
+          "rank": 8,
+          "word": "поиск",
+          "weight": 0.163347
         },
         {
-          "word": "готовый",
-          "weight": 0.1234
+          "rank": 9,
+          "word": "простой",
+          "weight": 0.152707
         },
         {
-          "word": "решать",
-          "weight": 0.1188
+          "rank": 10,
+          "word": "рейтинг",
+          "weight": 0.146723
         }
       ]
     },
     {
       "topic_id": 4,
+      "label": "релиз, выпуск, версия",
       "words": [
         {
-          "word": "модель",
-          "weight": 0.7271
+          "rank": 1,
+          "word": "релиз",
+          "weight": 0.846698
         },
         {
-          "word": "llm",
-          "weight": 0.383
+          "rank": 2,
+          "word": "выпуск",
+          "weight": 0.467613
         },
         {
-          "word": "текст",
-          "weight": 0.2569
+          "rank": 3,
+          "word": "версия",
+          "weight": 0.459921
         },
         {
-          "word": "ответ",
-          "weight": 0.1961
+          "rank": 4,
+          "word": "половина",
+          "weight": 0.289993
         },
         {
-          "word": "реальный",
-          "weight": 0.1805
+          "rank": 5,
+          "word": "приложение",
+          "weight": 0.23241
         },
         {
-          "word": "языковой",
-          "weight": 0.1575
+          "rank": 6,
+          "word": "обновление",
+          "weight": 0.225241
         },
         {
-          "word": "рейтинг",
-          "weight": 0.1428
+          "rank": 7,
+          "word": "сборка",
+          "weight": 0.214095
         },
         {
-          "word": "контекст",
-          "weight": 0.1416
+          "rank": 8,
+          "word": "дистрибутив",
+          "weight": 0.2133
         },
         {
+          "rank": 9,
+          "word": "пакет",
+          "weight": 0.200787
+        },
+        {
+          "rank": 10,
           "word": "открытый",
-          "weight": 0.1411
-        },
-        {
-          "word": "qwen",
-          "weight": 0.1258
+          "weight": 0.197401
         }
       ]
     },
     {
       "topic_id": 5,
+      "label": "игра, индустрия, игрок",
       "words": [
         {
-          "word": "docs",
-          "weight": 0.7659
+          "rank": 1,
+          "word": "игра",
+          "weight": 0.936234
         },
         {
-          "word": "code",
-          "weight": 0.7622
+          "rank": 2,
+          "word": "индустрия",
+          "weight": 0.441771
         },
         {
-          "word": "максималка",
-          "weight": 0.6832
+          "rank": 3,
+          "word": "игрок",
+          "weight": 0.269037
         },
         {
-          "word": "confluence",
-          "weight": 0.4609
+          "rank": 4,
+          "word": "мобильный",
+          "weight": 0.243237
         },
         {
-          "word": "движок",
-          "weight": 0.4137
+          "rank": 5,
+          "word": "игровой",
+          "weight": 0.229571
         },
         {
-          "word": "часть",
-          "weight": 0.405
+          "rank": 6,
+          "word": "разработчик",
+          "weight": 0.212296
         },
         {
-          "word": "цикл",
-          "weight": 0.312
+          "rank": 7,
+          "word": "интересный",
+          "weight": 0.176158
         },
         {
-          "word": "аналитика",
-          "weight": 0.2797
+          "rank": 8,
+          "word": "персонаж",
+          "weight": 0.175029
         },
         {
-          "word": "публикация",
-          "weight": 0.2732
+          "rank": 9,
+          "word": "сюжет",
+          "weight": 0.154355
         },
         {
-          "word": "редактор",
-          "weight": 0.2689
+          "rank": 10,
+          "word": "карта",
+          "weight": 0.14514
         }
       ]
     },
     {
       "topic_id": 6,
+      "label": "гипотеза, доказательство, риман",
       "words": [
         {
+          "rank": 1,
           "word": "гипотеза",
-          "weight": 0.6639
+          "weight": 0.495109
         },
         {
-          "word": "риман",
-          "weight": 0.5823
-        },
-        {
+          "rank": 2,
           "word": "доказательство",
-          "weight": 0.5773
+          "weight": 0.478005
         },
         {
+          "rank": 3,
+          "word": "риман",
+          "weight": 0.460953
+        },
+        {
+          "rank": 4,
           "word": "математик",
-          "weight": 0.3587
+          "weight": 0.369595
         },
         {
-          "word": "claude",
-          "weight": 0.3562
+          "rank": 5,
+          "word": "язык",
+          "weight": 0.36509
         },
         {
+          "rank": 6,
           "word": "математический",
-          "weight": 0.3375
+          "weight": 0.328596
         },
         {
-          "word": "альпёга",
-          "weight": 0.309
+          "rank": 7,
+          "word": "альпег",
+          "weight": 0.314624
         },
         {
+          "rank": 8,
           "word": "число",
-          "weight": 0.2182
+          "weight": 0.258767
         },
         {
-          "word": "anthropic",
-          "weight": 0.2069
+          "rank": 9,
+          "word": "левента",
+          "weight": 0.211672
         },
         {
-          "word": "страница",
-          "weight": 0.1758
+          "rank": 10,
+          "word": "искусственный",
+          "weight": 0.210118
         }
       ]
     },
     {
       "topic_id": 7,
+      "label": "приложение, тест, инструмент",
       "words": [
         {
-          "word": "игра",
-          "weight": 0.8497
+          "rank": 1,
+          "word": "приложение",
+          "weight": 0.617096
         },
         {
-          "word": "индустрия",
-          "weight": 0.2578
+          "rank": 2,
+          "word": "тест",
+          "weight": 0.614524
         },
         {
-          "word": "gta",
-          "weight": 0.213
+          "rank": 3,
+          "word": "инструмент",
+          "weight": 0.351922
         },
         {
-          "word": "игрок",
-          "weight": 0.203
+          "rank": 4,
+          "word": "сайт",
+          "weight": 0.26033
         },
         {
-          "word": "сегодня",
-          "weight": 0.1752
+          "rank": 5,
+          "word": "компонент",
+          "weight": 0.172253
         },
         {
+          "rank": 6,
+          "word": "тема",
+          "weight": 0.155412
+        },
+        {
+          "rank": 7,
+          "word": "способ",
+          "weight": 0.154127
+        },
+        {
+          "rank": 8,
+          "word": "интерфейс",
+          "weight": 0.146033
+        },
+        {
+          "rank": 9,
+          "word": "тестирование",
+          "weight": 0.141782
+        },
+        {
+          "rank": 10,
           "word": "разработчик",
-          "weight": 0.1582
-        },
-        {
-          "word": "знать",
-          "weight": 0.1562
-        },
-        {
-          "word": "игровой",
-          "weight": 0.1425
-        },
-        {
-          "word": "серия",
-          "weight": 0.1414
-        },
-        {
-          "word": "сюжет",
-          "weight": 0.1413
+          "weight": 0.140581
         }
       ]
     },
     {
       "topic_id": 8,
+      "label": "уязвимость, сервер, память",
       "words": [
         {
-          "word": "память",
-          "weight": 0.367
+          "rank": 1,
+          "word": "уязвимость",
+          "weight": 0.59916
         },
         {
+          "rank": 2,
           "word": "сервер",
-          "weight": 0.3051
+          "weight": 0.578585
         },
         {
-          "word": "бот",
-          "weight": 0.2354
+          "rank": 3,
+          "word": "память",
+          "weight": 0.360392
         },
         {
-          "word": "страница",
-          "weight": 0.2338
+          "rank": 4,
+          "word": "компьютер",
+          "weight": 0.26914
         },
         {
-          "word": "журнал",
-          "weight": 0.2157
+          "rank": 5,
+          "word": "баг",
+          "weight": 0.245129
         },
         {
+          "rank": 6,
           "word": "банк",
-          "weight": 0.201
+          "weight": 0.228323
         },
         {
-          "word": "вход",
-          "weight": 0.1957
+          "rank": 7,
+          "word": "серия",
+          "weight": 0.211046
         },
         {
-          "word": "сделать",
-          "weight": 0.1831
+          "rank": 8,
+          "word": "критический",
+          "weight": 0.202013
         },
         {
-          "word": "минута",
-          "weight": 0.1793
+          "rank": 9,
+          "word": "безопасный",
+          "weight": 0.190463
         },
         {
-          "word": "сайт",
-          "weight": 0.1666
+          "rank": 10,
+          "word": "веб",
+          "weight": 0.181318
         }
       ]
     },
     {
       "topic_id": 9,
+      "label": "максималка, движок, цикл",
       "words": [
         {
-          "word": "приложение",
-          "weight": 0.5226
+          "rank": 1,
+          "word": "максималка",
+          "weight": 0.690546
         },
         {
-          "word": "android",
-          "weight": 0.4077
+          "rank": 2,
+          "word": "движок",
+          "weight": 0.486884
         },
         {
-          "word": "тест",
-          "weight": 0.3405
+          "rank": 3,
+          "word": "цикл",
+          "weight": 0.345422
         },
         {
-          "word": "скорость",
-          "weight": 0.1753
+          "rank": 4,
+          "word": "аналитика",
+          "weight": 0.340049
         },
         {
-          "word": "apple",
-          "weight": 0.1709
+          "rank": 5,
+          "word": "редактор",
+          "weight": 0.322436
         },
         {
-          "word": "инструмент",
-          "weight": 0.1661
+          "rank": 6,
+          "word": "публикация",
+          "weight": 0.312765
         },
         {
-          "word": "клиент",
-          "weight": 0.1557
+          "rank": 7,
+          "word": "аналитик",
+          "weight": 0.305258
         },
         {
-          "word": "сервис",
-          "weight": 0.1534
+          "rank": 8,
+          "word": "удобство",
+          "weight": 0.180055
         },
         {
-          "word": "app",
-          "weight": 0.1475
+          "rank": 9,
+          "word": "переезд",
+          "weight": 0.149234
         },
         {
-          "word": "store",
-          "weight": 0.1441
+          "rank": 10,
+          "word": "обратный",
+          "weight": 0.144655
         }
       ]
     },
     {
       "topic_id": 10,
+      "label": "команда, бизнес, управление",
       "words": [
         {
-          "word": "google",
-          "weight": 0.8983
+          "rank": 1,
+          "word": "команда",
+          "weight": 0.498182
         },
         {
-          "word": "gemini",
-          "weight": 0.3669
+          "rank": 2,
+          "word": "бизнес",
+          "weight": 0.341919
         },
         {
-          "word": "neon",
-          "weight": 0.2865
+          "rank": 3,
+          "word": "управление",
+          "weight": 0.250528
         },
         {
-          "word": "премия",
-          "weight": 0.158
+          "rank": 4,
+          "word": "продукт",
+          "weight": 0.248894
         },
         {
-          "word": "спутник",
-          "weight": 0.1486
+          "rank": 5,
+          "word": "доклад",
+          "weight": 0.240228
         },
         {
-          "word": "хороший",
-          "weight": 0.143
+          "rank": 6,
+          "word": "месяц",
+          "weight": 0.212934
         },
         {
-          "word": "создание",
-          "weight": 0.1205
+          "rank": 7,
+          "word": "конференция",
+          "weight": 0.200063
         },
         {
-          "word": "интернет",
-          "weight": 0.1191
+          "rank": 8,
+          "word": "митапа",
+          "weight": 0.195125
         },
         {
-          "word": "opus",
-          "weight": 0.1151
+          "rank": 9,
+          "word": "схема",
+          "weight": 0.159972
         },
         {
-          "word": "первый",
-          "weight": 0.1069
+          "rank": 10,
+          "word": "аналитик",
+          "weight": 0.157383
         }
       ]
     }

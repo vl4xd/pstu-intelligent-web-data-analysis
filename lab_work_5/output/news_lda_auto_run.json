@@ -1,0 +1,143 @@
+{
+  "created_at": "2026-12-06T21:38:11+00:00",
+  "command": "python.exe main.py --dataset news --method lda --topics auto --min-k 3 --max-k 20 --output news_lda_auto",
+  "dataset": "news",
+  "method": "lda",
+  "requested_topics": "auto",
+  "min_k": 3,
+  "max_k": 20,
+  "limit": null,
+  "seed": 42,
+  "top_words": 10,
+  "documents": 300,
+  "documents_by_source": {
+    "news": 300
+  },
+  "data_files": {
+    "news.csv": "5a36b5e68788893440b69a7b76767ffa9d3c2d0785c2016c1f0e701066dd9904"
+  },
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "gensim": "4.4.0",
+    "pymorphy3": "2.0.6",
+    "beautifulsoup4": "4.15.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "tqdm": "4.70.1"
+  },
+  "results": [
+    {
+      "method": "lda",
+      "n_topics": 5,
+      "coherence_c_v": 0.380365,
+      "seconds": 35.55,
+      "k_search": [
+        {
+          "k": 3,
+          "coherence": 0.3374466244342536,
+          "seconds": 2.576446799997939
+        },
+        {
+          "k": 4,
+          "coherence": 0.3502280818252794,
+          "seconds": 2.2103470000001835
+        },
+        {
+          "k": 5,
+          "coherence": 0.38036483828225415,
+          "seconds": 2.087557699996978
+        },
+        {
+          "k": 6,
+          "coherence": 0.3295795295289929,
+          "seconds": 1.9767438000126276
+        },
+        {
+          "k": 7,
+          "coherence": 0.32885354270825934,
+          "seconds": 2.005961799994111
+        },
+        {
+          "k": 8,
+          "coherence": 0.3405133146875485,
+          "seconds": 1.8196284000005107
+        },
+        {
+          "k": 9,
+          "coherence": 0.3431911909489897,
+          "seconds": 1.8011827000009362
+        },
+        {
+          "k": 10,
+          "coherence": 0.3789196807654377,
+          "seconds": 1.807340600003954
+        },
+        {
+          "k": 11,
+          "coherence": 0.3398647779280478,
+          "seconds": 1.7482503999926848
+        },
+        {
+          "k": 12,
+          "coherence": 0.3419613507199317,
+          "seconds": 1.7584487999993144
+        },
+        {
+          "k": 13,
+          "coherence": 0.34716740515678973,
+          "seconds": 1.753631100000348
+        },
+        {
+          "k": 14,
+          "coherence": 0.35536756795995367,
+          "seconds": 1.6455091000098037
+        },
+        {
+          "k": 15,
+          "coherence": 0.3603196327156161,
+          "seconds": 1.7299341000034474
+        },
+        {
+          "k": 16,
+          "coherence": 0.3698939521813553,
+          "seconds": 1.696528300002683
+        },
+        {
+          "k": 17,
+          "coherence": 0.3631633233051499,
+          "seconds": 1.672923999998602
+        },
+        {
+          "k": 18,
+          "coherence": 0.33523439608530275,
+          "seconds": 1.603621899994323
+        },
+        {
+          "k": 19,
+          "coherence": 0.3574883679186994,
+          "seconds": 1.7309686999942642
+        },
+        {
+          "k": 20,
+          "coherence": 0.3718710635950146,
+          "seconds": 1.674523699999554
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 39.01,
+  "outputs": [
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\news_lda_auto_corpus.csv",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\news_lda_auto_lda_coherence.png",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\news_lda_auto_lda_topics.json",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\news_lda_auto_lda_topics.csv",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\news_lda_auto_lda_doc_topics.csv",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\news_lda_auto_lda_doc_topics.json",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\news_lda_auto_lda_words.png",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\news_lda_auto_lda_heatmap.png",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\news_lda_auto_lda_distribution.png"
+  ]
+}

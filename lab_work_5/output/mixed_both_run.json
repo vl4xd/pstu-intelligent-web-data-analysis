@@ -1,0 +1,71 @@
+{
+  "created_at": "2026-12-06T21:37:29+00:00",
+  "command": "python.exe main.py --dataset mixed --method both --topics 10 --compare --output mixed_both",
+  "dataset": "mixed",
+  "method": "both",
+  "requested_topics": 10,
+  "min_k": 3,
+  "max_k": 20,
+  "limit": null,
+  "seed": 42,
+  "top_words": 10,
+  "documents": 900,
+  "documents_by_source": {
+    "news": 300,
+    "products": 300,
+    "reviews": 300
+  },
+  "data_files": {
+    "news.csv": "5a36b5e68788893440b69a7b76767ffa9d3c2d0785c2016c1f0e701066dd9904",
+    "products.csv": "84eca61a15d80318d63c44d3f48ec20d0e8a6b2deba6b13aaff9590499cd57a3",
+    "reviews.csv": "fa4d51fffeb877b174a7f3bb584c48ec508817432f4cd732b7555f15291d28cb"
+  },
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "gensim": "4.4.0",
+    "pymorphy3": "2.0.6",
+    "beautifulsoup4": "4.15.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "tqdm": "4.70.1"
+  },
+  "results": [
+    {
+      "method": "lda",
+      "n_topics": 10,
+      "coherence_c_v": 0.531472,
+      "seconds": 5.43,
+      "k_search": []
+    },
+    {
+      "method": "nmf",
+      "n_topics": 10,
+      "coherence_c_v": 0.758093,
+      "seconds": 0.19,
+      "k_search": []
+    }
+  ],
+  "elapsed_seconds": 14.91,
+  "outputs": [
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_corpus.csv",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_lda_topics.json",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_lda_topics.csv",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_lda_doc_topics.csv",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_lda_doc_topics.json",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_lda_words.png",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_lda_heatmap.png",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_lda_distribution.png",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_nmf_topics.json",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_nmf_topics.csv",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_nmf_doc_topics.csv",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_nmf_doc_topics.json",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_nmf_words.png",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_nmf_heatmap.png",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_nmf_distribution.png",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_comparison.json",
+    "C:\\projects\\pstu-intelligent-web-data-analysis\\lab_work_5\\output\\mixed_both_comparison.csv"
+  ]
+}
