@@ -1,3 +1,10 @@
 __pycache__
+*.pyc
 venv
 .venv
+.pytest_cache
+output/.cache
+*.log
+output/quick.json
+output/smoke.json
+output/smoke/

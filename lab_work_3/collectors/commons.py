@@ -1,175 +1,191 @@
+"""Сбор изображений из Wikimedia Commons."""
+
+from __future__ import annotations
 
 import time
+
 import requests
 
-from pathlib import Path
+from collectors.exceptions import WikimediaError
+from config import DEFAULT_DELAY, DEFAULT_TIMEOUT, MAX_RETRIES, build_user_agent
+from models.commons_image import CommonsImage
+from utils import iter_pages, strip_html
 
 
-class CommonsError(Exception):
-    """Базовая ошибка Wikimedia Commons."""
-    pass
+class CommonsError(WikimediaError):
+    """Ошибка при работе с Wikimedia Commons."""
 
 
 class CommonsCollector:
-    """Сбор изображений из Wikimedia Commons."""
+    """Ищет изображения по названиям статей."""
 
     API_URL = "https://commons.wikimedia.org/w/api.php"
 
-    def __init__(self, delay: float = 1.2):
-        self.delay = delay
-        self.session = requests.Session()
+    def __init__(
+        self,
+        delay: float = DEFAULT_DELAY,
+        session: requests.Session | None = None,
+        contact: str | None = None,
+    ):
+        self.delay = max(0.0, float(delay))
+        self.session = session if session is not None else requests.Session()
+        self.session.headers.update(
+            {
+                "User-Agent": build_user_agent(contact),
+                "Accept-Encoding": "gzip",
+            }
+        )
 
-        self.session.headers.update({
-            "User-Agent": (
-                "WikimediaLab3/1.0 "
-                "(Educational project; contact: your-email@example.com)"
-            )
-        })
+        self.last_request_time = 0.0
+        self.stats = {"requests": 0}
+
+    def _wait_before_request(self) -> None:
+        elapsed = time.monotonic() - self.last_request_time
+
+        if elapsed < self.delay:
+            time.sleep(self.delay - elapsed)
+
+        self.last_request_time = time.monotonic()
 
     def _request(self, params: dict) -> dict:
-        """Выполняет запрос к Wikimedia Commons API."""
+        """Запрос к Commons API с повторами."""
 
-        params.update({
-            "format": "json",
-            "formatversion": 2
-        })
+        request_params = {**params, "format": "json", "formatversion": 2}
 
-        for attempt in range(5):
+        for attempt in range(MAX_RETRIES):
+            self._wait_before_request()
 
             try:
                 response = self.session.get(
                     self.API_URL,
-                    params=params,
-                    timeout=(10, 30)
+                    params=request_params,
+                    timeout=DEFAULT_TIMEOUT,
                 )
-
-                if response.status_code == 429:
-                    wait = min(5 * (2 ** attempt), 60)
-
-                    if attempt == 4:
-                        raise CommonsError(
-                            "Превышен лимит запросов Wikimedia Commons."
-                        )
-
-                    print(
-                        f"[ПРЕДУПРЕЖДЕНИЕ] HTTP 429. "
-                        f"Повтор через {wait} секунд."
-                    )
-
-                    time.sleep(wait)
-                    continue
-
-                if response.status_code in (500, 502, 503, 504):
-
-                    if attempt == 4:
-                        raise CommonsError(
-                            "Сервер Wikimedia Commons недоступен."
-                        )
-
-                    time.sleep(2 ** (attempt + 1))
-                    continue
-
-                response.raise_for_status()
-
-                data = response.json()
-
-                if "error" in data:
-                    raise CommonsError(
-                        f"Ошибка API: {data['error']}"
-                    )
-
-                return data
-
             except requests.exceptions.Timeout:
-                if attempt == 4:
+                if attempt == MAX_RETRIES - 1:
                     raise CommonsError(
                         "Превышено время ожидания ответа Commons."
                     )
-
-                time.sleep(2 ** (attempt + 1))
-
+                time.sleep(min(2 ** (attempt + 1), 30))
+                continue
             except requests.exceptions.ConnectionError:
-                if attempt == 4:
+                if attempt == MAX_RETRIES - 1:
                     raise CommonsError(
                         "Не удалось подключиться к Wikimedia Commons."
                     )
-
-                time.sleep(2 ** (attempt + 1))
-
+                time.sleep(min(2 ** (attempt + 1), 30))
+                continue
             except requests.exceptions.RequestException as error:
                 raise CommonsError(
-                    f"Ошибка HTTP-запроса: {error}"
+                    f"Ошибка HTTP-запроса к Commons: {error}"
                 ) from error
+
+            self.stats["requests"] += 1
+            status = response.status_code
+
+            if status == 429 or status >= 500:
+                if attempt == MAX_RETRIES - 1:
+                    raise CommonsError(
+                        f"Wikimedia Commons вернул HTTP {status}."
+                    )
+                time.sleep(min(5 * (2 ** attempt), 60))
+                continue
+
+            try:
+                response.raise_for_status()
+            except requests.exceptions.HTTPError as error:
+                raise CommonsError(
+                    f"HTTP-ошибка {status} при обращении к Commons."
+                ) from error
+
+            try:
+                data = response.json()
+            except ValueError as error:
+                if attempt == MAX_RETRIES - 1:
+                    raise CommonsError(
+                        "Wikimedia Commons вернул некорректный JSON."
+                    ) from error
+                time.sleep(min(2 ** (attempt + 1), 30))
+                continue
+
+            if "error" in data:
+                raise CommonsError(
+                    f"Ошибка API Commons: "
+                    f"{data['error'].get('code', 'unknown')}."
+                )
+
+            return data
 
         raise CommonsError(
             "Не удалось выполнить запрос к Wikimedia Commons."
         )
 
-    def search_images(
-        self,
-        query: str,
-        limit: int = 3
-    ) -> list[dict]:
+    @staticmethod
+    def _parse_page(page: dict) -> CommonsImage | None:
+        image_info = page.get("imageinfo") or []
+
+        if not image_info:
+            return None
+
+        info = image_info[0]
+        metadata = info.get("extmetadata") or {}
+
+        return CommonsImage(
+            title=page.get("title", ""),
+            article_title="",
+            article_url="",
+            image_url=info.get("thumburl") or info.get("url", ""),
+            original_url=info.get("url", ""),
+            file_page=info.get("descriptionurl", ""),
+            description=strip_html(
+                (metadata.get("ImageDescription") or {}).get("value", "")
+            ),
+            author=strip_html(
+                (metadata.get("Artist") or {}).get("value", "")
+            ),
+            license=strip_html(
+                (metadata.get("LicenseShortName") or {}).get("value", "")
+            ),
+            mime=info.get("mime", ""),
+        )
+
+    def search_images(self, query: str, limit: int = 3) -> list[CommonsImage]:
         """Ищет изображения по названию статьи."""
 
-        params = {
-            "action": "query",
-            "generator": "search",
-            "gsrsearch": f"filetype:bitmap {query}",
-            "gsrnamespace": 6,
-            "gsrlimit": limit,
-            "prop": "imageinfo",
-            "iiprop": "url|extmetadata",
-            "iiurlwidth": 800
-        }
+        data = self._request(
+            {
+                "action": "query",
+                "generator": "search",
+                "gsrsearch": f"filetype:bitmap {query}",
+                "gsrnamespace": 6,
+                "gsrlimit": max(1, int(limit)),
+                "prop": "imageinfo",
+                "iiprop": "url|extmetadata|mime",
+                "iiurlwidth": 800,
+            }
+        )
 
-        data = self._request(params)
-
-        pages = data.get("query", {}).get("pages", [])
-
-        images = []
+        pages = iter_pages(data.get("query") or {})
+        images: list[CommonsImage] = []
 
         for page in pages:
+            image = self._parse_page(page)
 
-            image_info = page.get("imageinfo", [])
-
-            if not image_info:
-                continue
-
-            info = image_info[0]
-            metadata = info.get("extmetadata", {})
-
-            images.append({
-                "title": page.get("title", ""),
-                "image_url": info.get("thumburl", info.get("url", "")),
-                "original_url": info.get("url", ""),
-                "file_page": info.get("descriptionurl", ""),
-                "description": metadata.get(
-                    "ImageDescription", {}
-                ).get("value", ""),
-                "author": metadata.get(
-                    "Artist", {}
-                ).get("value", ""),
-                "license": metadata.get(
-                    "LicenseShortName", {}
-                ).get("value", "")
-            })
-
-        time.sleep(self.delay)
+            if image is not None:
+                images.append(image)
 
         return images
 
     def collect_for_articles(
         self,
         articles: list,
-        images_per_article: int = 3
+        images_per_article: int = 3,
     ) -> list[dict]:
         """Ищет изображения для каждой собранной статьи."""
 
-        all_images = []
+        all_images: list[dict] = []
 
         for index, article in enumerate(articles, start=1):
-
             print(
                 f"[{index}/{len(articles)}] "
                 f"Поиск изображений: {article.title}"
@@ -177,59 +193,17 @@ class CommonsCollector:
 
             try:
                 images = self.search_images(
-                    query=article.title,
-                    limit=images_per_article
+                    query=article.title, limit=images_per_article
                 )
-
-                for image in images:
-                    image["article_title"] = article.title
-                    image["article_url"] = article.url
-
-                all_images.extend(images)
-
-                print(
-                    f"  Найдено изображений: {len(images)}"
-                )
-
             except CommonsError as error:
-                print(
-                    f"[ОШИБКА COMMONS] "
-                    f"{article.title}: {error}"
-                )
+                print(f"[ОШИБКА COMMONS] {article.title}: {error}")
+                continue
+
+            for image in images:
+                image.article_title = article.title
+                image.article_url = article.url
+                all_images.append(image.to_dict())
+
+            print(f"  Найдено изображений: {len(images)}")
 
         return all_images
-
-    def save_images(
-        self,
-        images: list[dict],
-        filepath: str = "output/images.json"
-    ) -> None:
-        """Сохраняет изображения в JSON."""
-
-        import json
-
-        path = Path(filepath)
-
-        try:
-            path.parent.mkdir(
-                parents=True,
-                exist_ok=True
-            )
-
-            with path.open("w", encoding="utf-8") as file:
-                json.dump(
-                    images,
-                    file,
-                    ensure_ascii=False,
-                    indent=4
-                )
-
-            print(
-                f"[УСПЕХ] Сохранено изображений: "
-                f"{len(images)}"
-            )
-
-        except (OSError, TypeError, ValueError) as error:
-            raise CommonsError(
-                f"Не удалось сохранить изображения: {error}"
-            ) from error
